@@ -23,7 +23,7 @@ async function check() {
   assert.deepEqual(await h.inMain(() => {
     const { app } = process.mainModule.require('electron');
     return { packaged: app.isPackaged, version: app.getVersion() };
-  }), { packaged: true, version: '1.0.0' });
+  }), { packaged: true, version: require('../package.json').version });
   await h.button('AI 연결 설정');
   await h.has('미등록');
   await h.has('AI 초안 생성에 사용할 OpenAI API 키와 모델을 관리합니다.');
