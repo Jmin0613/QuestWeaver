@@ -36,3 +36,11 @@ v1.0.0 설치 파일 SHA-256 `1D67D4E522C03583AD9FC432CDB8102FECE6294992F17B1839
 별도 Windows 사용자/VM에서 1.1.0 설치 및 테스트 데이터가 있는 1.0.0에서 업데이트를 확인하세요. 실제 설치 데이터 보존·PDF/JSON/PNG 네이티브 대화상자 저장/취소·재실행을 확인하면 됩니다. 기존 사용자 DB를 삭제하거나 초기화하지 마세요. 자동 검증은 이 설치/업데이트 절차를 대체하지 않습니다.
 
 기존 Vite React Flow use client 경고, Node 모듈 유형 추론 경고, builder 작성자 미지정·기본 아이콘 안내가 남으며 빌드/테스트는 통과했습니다.
+
+## 공개 기록
+
+2026-11-30 17:42 KST에 `QuestWeaver v1.1.0`을 공개했습니다. 태그 v1.1.0은 배포 커밋 `801b37588a7ee75b326b57fcdad67c7e26f5a123`를 가리킵니다. 69개 빌드 입력의 Git blob ID와 작업 파일 SHA-256이 배포 커밋 및 최종 빌드 manifest와 모두 일치함을 확인했습니다.
+
+공개 주소: https://github.com/Jmin0613/QuestWeaver/releases/tag/v1.1.0
+
+GitHub 첨부 `QuestWeaver.Setup.1.1.0.exe`의 서버 digest는 로컬 설치 파일 SHA-256과 일치합니다. SHA256SUMS.txt도 공개 첨부 파일명을 사용합니다. 기존 v1.0.0 첨부 크기와 digest는 변경되지 않았습니다. 공개 후 README의 다운로드와 update.png 안내만 갱신하며 앱/설치 파일을 다시 빌드하지 않았습니다.
