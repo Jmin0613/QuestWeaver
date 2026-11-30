@@ -9,6 +9,7 @@ document.addEventListener('focusin', publishTextFocus, true);
 document.addEventListener('focusout', () => queueMicrotask(publishTextFocus), true);
 
 contextBridge.exposeInMainWorld('questWeaver', {
+  saveQuestPdf: (report) => ipcRenderer.invoke('quest:save-pdf', report),
   exportQuestFile: (id) => ipcRenderer.invoke('quest:export', id),
   chooseQuestFile: () => ipcRenderer.invoke('quest:choose-file'),
   importQuestFile: (ticket) => ipcRenderer.invoke('quest:import-file', ticket),

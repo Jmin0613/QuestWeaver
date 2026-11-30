@@ -40,7 +40,7 @@ function intersects(a: Box, b: Box) {
     a.y < b.y + b.height + 5 && a.y + a.height + 5 > b.y;
 }
 
-export async function renderFlowPng(flow: FlowDocument, game: string, quest: string): Promise<Uint8Array> {
+export async function flowDrawing(flow: FlowDocument, unrestricted = false) {
   if (!flow.steps.length) throw new Error('내보낼 단계가 없습니다.');
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
@@ -51,7 +51,7 @@ export async function renderFlowPng(flow: FlowDocument, game: string, quest: str
   const anchor = flow.steps[0];
   const cards = new Map(flow.steps.map((step) => {
     const x = step.x - anchor.x, y = step.y - anchor.y;
-    if (!(Math.abs(x) < maxSide && Math.abs(y) < maxSide)) throw new Error(tooLarge);
+    if (!unrestricted && !(Math.abs(x) < maxSide && Math.abs(y) < maxSide)) throw new Error(tooLarge);
     return [step.id, { ...step, ...stepLayout(step), x, y }];
   }));
 
@@ -97,6 +97,15 @@ export async function renderFlowPng(flow: FlowDocument, game: string, quest: str
     return { start, end, ...geometry, label };
   });
 
+  return { cards: [...cards.values()], lines, bounds };
+}
+
+export async function renderFlowPng(flow: FlowDocument, game: string, quest: string): Promise<Uint8Array> {
+  const { cards, lines, bounds } = await flowDrawing(flow);
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('PNG를 그릴 수 없습니다.');
+  const ctx = context;
   ctx.font = `700 23px ${fontFamily}`;
   const questLines = wrap(ctx, quest, 720);
   const questWidth = Math.max(...questLines.map((row) => ctx.measureText(row).width));

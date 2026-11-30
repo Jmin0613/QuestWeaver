@@ -6,11 +6,13 @@ const { createAiSettings } = require('./aiSettings.cjs');
 const { savePng } = require('./pngExport.cjs');
 const { installKoreanMenu } = require('./menu.cjs');
 const { createQuestFiles } = require('./questFiles.cjs');
+const { createPdfExport } = require('./questPdf.cjs');
 
 let window;
 let backend;
 let aiSettings;
 let questFiles;
+let saveQuestPdf;
 let stopping = false;
 let readyToQuit = false;
 let closeGuard = false;
@@ -95,6 +97,11 @@ if (!app.requestSingleInstanceLock()) {
     catch { return false; }
   });
 
+  ipcMain.handle('quest:save-pdf', (event, report) => {
+    if (!isAppFrame(event) || !saveQuestPdf || stopping) return { status: 'error', message: 'PDF 저장을 시작할 수 없습니다.' };
+    return saveQuestPdf(window, report);
+  });
+
   ipcMain.handle('flow:save-png', (event, title, bytes) => {
     if (!isAppFrame(event) || stopping) return { status: 'error', message: 'PNG 저장을 시작할 수 없습니다.' };
     return savePng(window, title, bytes);
@@ -120,6 +127,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(async () => {
     if (stopping) return;
     installKoreanMenu(Menu);
+    saveQuestPdf = createPdfExport({ BrowserWindow, dialog, downloads: () => app.getPath('downloads'), fontPath: path.join(__dirname, 'fonts/NotoSansKR.ttf') });
     aiSettings = createAiSettings({ directory: app.getPath('userData'), safeStorage,
       environmentKey: process.env.QUESTWEAVER_OPENAI_API_KEY,
       model: process.env.QUESTWEAVER_OPENAI_MODEL?.trim() ?? 'gpt-5.4-mini' });

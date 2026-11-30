@@ -183,6 +183,7 @@ class QuestStore {
         return requireQuest(db.find(Quest.class, id)).body;
     }
 
+    @Transactional(readOnly = true, isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     Workspace workspace(UUID id) {
         return new Workspace(quest(id), flow(id));
     }

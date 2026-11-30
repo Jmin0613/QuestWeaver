@@ -43,8 +43,8 @@ async function main() {
   await api('PUT', route + '/flow', flow);
   const original = (await api('GET', route + '/workspace')).data;
   await button('퀘스트 추가'); await button('목록으로 돌아가기');
-  await has(basic.title); await button(basic.title); await has('퀘스트 파일 내보내기');
-  await button('퀘스트 파일 내보내기'); await has('퀘스트 파일을 저장했습니다.');
+  await has(basic.title); await button(basic.title); await has('내보내기');
+  await button('내보내기'); await button('퀘스트 파일 (.json)'); await has('퀘스트 파일을 저장했습니다.');
   const file = JSON.parse(fs.readFileSync(target, 'utf8'));
   assert.equal(file.format, 'questweaver.quest'); assert.equal(file.schemaVersion, 1);
   assert.deepEqual(file.flow, original.flow);
@@ -56,10 +56,10 @@ async function main() {
   assert.deepEqual((await api('GET', route + '/workspace')).data, original);
 
   await configureFiles(target, 'cancel');
-  await button('퀘스트 파일 내보내기');
+  await button('내보내기'); await button('퀘스트 파일 (.json)');
   assert.deepEqual((await api('GET', route + '/workspace')).data, original);
   await configureFiles(path.join(target, 'cannot-write.json'));
-  await button('퀘스트 파일 내보내기');
+  await button('내보내기'); await button('퀘스트 파일 (.json)');
   await until(() => run(() => !!document.querySelector('.quest-file-action .error')?.textContent), 'export filesystem error');
   assert.deepEqual(JSON.parse(fs.readFileSync(target, 'utf8')), file);
   await backToList(); await has('퀘스트 파일 가져오기');
@@ -88,7 +88,7 @@ async function main() {
   await button('새 퀘스트로 가져오기'); await has('검증용 가져오기 저장 실패');
   assert.equal((await list()).length, 1);
   await inMain(() => { globalThis.fetch = globalThis.fileFetch; });
-  await button('새 퀘스트로 가져오기'); await has('퀘스트 파일 내보내기');
+  await button('새 퀘스트로 가져오기'); await has('내보내기');
   const all = await list(), imported = all.find((item) => item.id !== original.quest.summary.id);
   assert.equal(all.length, 2); assert.equal(imported.writingState, 'DRAFT');
   const copyRoute = '/api/quests/' + imported.id;
@@ -99,7 +99,7 @@ async function main() {
   assert.ok(restored.flow.steps.every((step) => !steps.some((old) => old.id === step.id)));
   assert.equal(await run(() => window.__fileExecuted === true), false);
   assert.equal(await run(() => document.querySelectorAll('.quest-body img').length), 0);
-  await has('PNG 내보내기'); await button('PNG 내보내기'); await has('PNG를 저장했습니다.');
+  await has('내보내기'); await button('내보내기'); await button('플로우 차트 (.png)'); await has('PNG를 저장했습니다.');
   assert.ok(fs.statSync(png).size > 1000);
   await button('플로우 편집'); await has('검사 전');
   await run((id) => document.querySelector(`.flow-layout .react-flow__node[data-id="${id}"]`).click(), restored.flow.steps[1].id);
@@ -110,10 +110,10 @@ async function main() {
   const saved = (await api('GET', copyRoute + '/workspace')).data;
   await stop(); await start(); target = path.join(h.profile, 'transfer.json'); await configureFiles();
   assert.deepEqual((await api('GET', copyRoute + '/workspace')).data, saved);
-  await has(basic.title); await button(basic.title); await has('퀘스트 파일 내보내기');
+  await has(basic.title); await button(basic.title); await has('내보내기');
   await backToList(); await has('퀘스트 파일 가져오기');
   await button('퀘스트 파일 가져오기'); await has('새 퀘스트로 가져오기'); await button('새 퀘스트로 가져오기');
-  await has('퀘스트 파일 내보내기'); assert.equal((await list()).length, 3);
+  await has('내보내기'); assert.equal((await list()).length, 3);
   assert.deepEqual((await api('GET', route + '/workspace')).data, original);
 
   // A completely incomplete draft with an empty chart also round-trips through the file UI.

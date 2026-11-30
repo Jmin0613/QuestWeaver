@@ -82,12 +82,12 @@ async function main() {
   assert.deepEqual((await api('GET', route + '/flow')).data, saved);
   await open('자동 배치 검증');
   const restored = await graph();
-  await button('상세로 돌아가기'); await has('PNG 내보내기');
+  await button('상세로 돌아가기'); await has('내보내기');
   await inMain((file) => {
     process.mainModule.require('electron').dialog.showSaveDialog = async () => ({ canceled: false, filePath: file });
     return true;
   }, path.join(output, 'layout-export.png'));
-  await button('PNG 내보내기'); await has('PNG를 저장했습니다.');
+  await button('내보내기'); await button('플로우 차트 (.png)'); await has('PNG를 저장했습니다.');
   const png = fs.readFileSync(path.join(output, 'layout-export.png'));
   assert.equal(png.readUInt32BE(0), 0x89504e47);
   assert.ok(png.readUInt32BE(16) > 300 && png.readUInt32BE(20) > 300);

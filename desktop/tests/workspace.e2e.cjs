@@ -151,7 +151,7 @@ async function size(width, height) {
 async function button(label) {
   await run((label) => {
     const root = document.querySelector('dialog[open]') || document;
-    const element = [...root.querySelectorAll('button')].find((button) => button.textContent.trim() === label);
+    const element = [...root.querySelectorAll('button')].find((button) => (button.getAttribute('aria-label') || button.textContent.trim()) === label);
     if (!element || element.disabled) throw new Error('Unavailable button ' + label);
     element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
     element.focus();
@@ -442,7 +442,7 @@ async function mainTest() {
       return original.call(this, text, ...args);
     };
   });
-  await button('PNG 내보내기');
+  await button('내보내기'); await button('플로우 차트 (.png)');
   await has('PNG를 저장했습니다.');
   assert.ok(!(await run(() => window.pngText)).some((text) => ['단계 보상', '퀘스트 전체 보상', '재도전 시 컷신 생략'].includes(text)));
   assert.deepEqual((await api('GET', workspaceRoute)).data, saved);

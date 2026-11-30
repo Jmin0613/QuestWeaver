@@ -2,29 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { questTitle } from './api';
 import type { QuestFilePreview } from './api';
 
-export function QuestFileExport({ id, disabled }: { id: string; disabled: boolean }) {
-  const busy = useRef(false);
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  async function save() {
-    if (busy.current) return;
-    busy.current = true; setPending(true); setMessage(''); setError('');
-    try {
-      const result = await window.questWeaver.exportQuestFile(id);
-      if (result.status === 'saved') setMessage('퀘스트 파일을 저장했습니다.');
-      if (result.status === 'error') setError(result.message);
-    } catch { setError('퀘스트 파일 내보내기를 완료하지 못했습니다. 다시 시도하세요.'); }
-    finally { busy.current = false; setPending(false); }
-  }
-  return <div className="quest-file-action">
-    <button type="button" disabled={disabled || pending} onClick={() => void save()}>
-      {pending ? '내보내는 중…' : '퀘스트 파일 내보내기'}</button>
-    {message && <p role="status">{message}</p>}
-    {error && <p className="error" role="alert">{error}</p>}
-  </div>;
-}
-
 export function QuestFileImport({ disabled, onImported }: { disabled: boolean; onImported: (id: string) => void }) {
   const [preview, setPreview] = useState<QuestFilePreview>();
   const [pending, setPending] = useState(false);

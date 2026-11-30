@@ -18,6 +18,7 @@ export type QuestFilePreview = { status: 'preview'; ticket: string; summary: {
 declare global {
   interface Window {
     questWeaver: {
+      saveQuestPdf(report: import('./questReport').QuestReport): Promise<QuestFileResult | { status: 'saved' }>;
       exportQuestFile(id: string): Promise<QuestFileResult | { status: 'saved' }>;
       chooseQuestFile(): Promise<QuestFileResult | QuestFilePreview>;
       importQuestFile(ticket: string): Promise<QuestFileResult | { status: 'imported'; quest: QuestDetail }>;
